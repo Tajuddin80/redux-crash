@@ -1,4 +1,4 @@
-import { createSlice } from '@reduxjs/toolkit';
+import { createSlice, type PayloadAction } from '@reduxjs/toolkit';
 
 interface IinitialState {
   value: number;
@@ -21,14 +21,16 @@ const counterSlice = createSlice({
     decrement: (state) => {
       state.value -= 1;
     },
-    incrementByAmount: (state, action) => {
+
+    // paylaod action name ekta type redux provide kore
+    incrementByAmount: (state, action: PayloadAction<number>) => {
       state.value += action.payload; // payload = action এর সাথে পাঠানো ডেটা
     },
   },
 });
 
 // প্রতিটা reducer এর জন্য একটা action creator অটো তৈরি হয়
-export const { increment, decrement,  } = counterSlice.actions;
+export const { increment, decrement, incrementByAmount } = counterSlice.actions;
 
 // এই reducer টা store-এ যোগ করতে হবে
 export default counterSlice.reducer;

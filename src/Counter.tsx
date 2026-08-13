@@ -3,6 +3,8 @@ import { decrement, increment, incrementByAmount } from './store/counterSlice';
 import { Button } from './components/ui/button';
 
 export default function Counter() {
+
+    // Here using the name from the slice.
     const count = useSelector((state: { counter: { value: number } }) => state.counter.value);
     const dispatch = useDispatch();
 
